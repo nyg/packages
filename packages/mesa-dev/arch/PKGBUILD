@@ -54,7 +54,7 @@ epoch=1
 # Mesa's version, the commit's number on the fork's main branch (so that a
 # newer commit is a newer package), and the commit.
 pkgver=27.0.0.15.233738.ge5901912dba
-pkgrel=2
+pkgrel=3
 pkgdesc="Mesa from the OrchardLinux fork: OpenGL through Zink or in software, the asahi drivers (OpenGL and Vulkan) for the Apple A12 GPU, the Vulkan driver for the Apple PowerVR GPUs, OpenGL ES on the SGX543, the Mali-400/450 and the Adreno of the 32-bit boards, and the desktop's GPU probe"
 url="https://github.com/OrchardLinux/mesa"
 license=('MIT')
@@ -103,11 +103,15 @@ build() {
 		-Dvalgrind=disabled -Dlibunwind=disabled -Dteflon=false)
 	if [[ $CARCH == armv7h ]]; then
 		# X11 and GLX for Xwayland as in Arch's mesa; sgx where the source has it.
-		# lima brings kmsro, its pairing with the display driver.
+		# lima brings kmsro, its pairing with the display driver. There Labwc
+		# draws on the display's card, which has no render node for an app's
+		# EGL to open: without wl_drm (legacy-wayland) every app window would
+		# draw with softpipe.
 		local gallium=lima,freedreno,softpipe
 		! grep -q "'sgx'" "mesa-${_commit}/meson.options" || gallium=sgx,${gallium}
 		_configure build "${common[@]}" --buildtype=release -Db_ndebug=true -Dllvm=disabled \
 			-Dvulkan-drivers= -Dgallium-drivers="${gallium}" -Dzstd=disabled -Dshader-cache=disabled \
+			-Dlegacy-wayland=bind-wayland-display \
 			-Dmicrosoft-clc=disabled -Dspirv-tools=disabled
 	else
 		# One build of everything: Mesa's shared code compiles once.

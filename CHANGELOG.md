@@ -12,7 +12,7 @@ to `main` publishes every changed version at once, so when merging, rename
 
 ## Unreleased
 
-### mesa 1:27.0.0.15-2, mesa-dev (pkgrel 2)
+### mesa 1:27.0.0.15-3, mesa-dev (pkgrel 3)
 
 - On the 32-bit boards with a Mali-400 or Mali-450 GPU (the Fire TV Stick
   2nd generation and the Fire 7, MT8127), the desktop and apps draw with the
