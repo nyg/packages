@@ -12,7 +12,7 @@ to `main` publishes every changed version at once, so when merging, rename
 
 ## Unreleased
 
-### mesa 1:27.0.0.15-3, mesa-dev (pkgrel 3)
+### mesa 1:27.0.0.15-3, mesa-dev (pkgrel 2)
 
 - On the 32-bit boards with a Mali-400 or Mali-450 GPU (the Fire TV Stick
   2nd generation and the Fire 7, MT8127), the desktop and apps draw with the
@@ -21,6 +21,23 @@ to `main` publishes every changed version at once, so when merging, rename
 - On the 32-bit boards with an Adreno GPU (the Galaxy S5's Adreno 330), the
   desktop and apps can draw with the GPU through Mesa's freedreno driver
   instead of in software.
+
+### mesa 1:27.0.0.15-2, mesa-dev (pkgrel 2)
+
+- GPU acceleration (PowerVR and Asahi Vulkan, and Zink on top of them) keeps
+  working on 64-bit tablets after `pacman -Syu` upgrades `libdisplay-info` to
+  0.4.0 (`libdisplay-info.so.4`), instead of falling back to software
+  rendering (`llvmpipe`). Both `mesa` and `mesa-dev` now depend on
+  `libdisplay-info.so`, so future soname bumps trigger a rebuild instead of
+  breaking Vulkan silently (#132).
+
+### omarchy-a 0.6.3-2, omarchy-a-dev (pkgrel 2)
+
+- On 64-bit tablets, Agents → Add account can install Claude, Codex and Grok
+  instead of stopping at "installing the CLI failed": Omarchy A now brings
+  upstream Omarchy's mise package, which the panel installs them through.
+  Upstream publishes no ARMv7 mise, so there is no change on those tablets
+  (OrchardLinux/omarchy-a#403).
 
 ### omarchy-a 0.6.2-3, omarchy-a-dev (pkgrel 2)
 

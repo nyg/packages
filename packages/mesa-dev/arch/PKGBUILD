@@ -49,12 +49,12 @@
 # archive's checksum when OrchardLinux/mesa moves (see ../source.json).
 
 pkgname=mesa-dev
-_commit=e5901912dbac89da773fe2c184d126561ba3850d
+_commit=bb3e01a3a92a0e64c1c634f6da84670ac9a8ca4a
 epoch=1
 # Mesa's version, the commit's number on the fork's main branch (so that a
 # newer commit is a newer package), and the commit.
-pkgver=27.0.0.15.233738.ge5901912dba
-pkgrel=3
+pkgver=27.0.0.15.233771.gbb3e01a3a92
+pkgrel=2
 pkgdesc="Mesa from the OrchardLinux fork: OpenGL through Zink or in software, the asahi drivers (OpenGL and Vulkan) for the Apple A12 GPU, the Vulkan driver for the Apple PowerVR GPUs, OpenGL ES on the SGX543, the Mali-400/450 and the Adreno of the 32-bit boards, and the desktop's GPU probe"
 url="https://github.com/OrchardLinux/mesa"
 license=('MIT')
@@ -62,8 +62,10 @@ arch=('aarch64' 'armv7h')
 options=('!lto' '!debug')
 depends=('expat' 'gcc-libs' 'glibc' 'libdrm' 'libglvnd' 'libx11' 'libxcb' 'libxext' 'libxshmfence' 'libxxf86vm'
          'wayland' 'zlib')
-# libLLVM.so: llvmpipe runs on the LLVM this was built with; makepkg records its version.
-depends_aarch64=('libdisplay-info' 'libLLVM.so' 'spirv-tools' 'systemd-libs' 'vulkan-icd-loader' 'zstd')
+# libdisplay-info.so, libLLVM.so: the Vulkan drivers and llvmpipe link the
+# sonames they were built against; makepkg records their versions so pacman
+# and ci/container-installable catch a bump instead of breaking Vulkan.
+depends_aarch64=('libdisplay-info.so' 'libLLVM.so' 'spirv-tools' 'systemd-libs' 'vulkan-icd-loader' 'zstd')
 makedepends=('bison' 'flex' 'libxfixes' 'libxkbcommon' 'libxrandr' 'meson' 'ninja' 'pkgconf' 'python-mako'
              'python-packaging' 'python-ply' 'python-yaml' 'wayland-protocols' 'xorgproto')
 # Clang and libclc compile the Vulkan driver's internal shaders at build time only.
@@ -74,7 +76,7 @@ provides_aarch64=('vulkan-driver' "vulkan-powervr-orchard=${pkgver}-${pkgrel}")
 conflicts=('mesa-libgl' 'mesa-orchard')
 conflicts_aarch64=('vulkan-powervr' 'vulkan-powervr-orchard')
 source=("mesa-${_commit}.tar.gz::${url}/archive/${_commit}.tar.gz" gpu-probe.c)
-sha256sums=('64ab5eef1de6723611ac1939ad7034910a06d1841317172c73f02272b856d14f'
+sha256sums=('4b451e8e900dd2761a5249686311dabd4ca1577af90409520bd994c703f1d788'
             'fa92041fe7d9a0803d362a7254f1da6f7a50c79e7425b305f0c7c81bd57c42ab')
 
 # Configure DIR with OPTIONS, unless it is configured with them already: a
